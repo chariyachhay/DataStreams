@@ -1,0 +1,7 @@
+My logo is inspired by my childhood stuffed animal, a pink teddy bear my dad gifted me from my home country, Cambodia.
+She has always been my emotional support, and I still keep her in my college dorm.
+I used Adobe Illustrator to bring her to life, starting with the Type Tool to create "Me-Gawu" in a cute, curly-edged font.
+I built the teddy using ellipses for the head, ears, and snout, then adjusted the shapes using path adjustments to make her snout more triangular at the top.
+To make positioning easier, I grouped all the teddy bear shapes so I could move it without selecting each part separately.
+I then used horizontal alignment to center both the bear and text on the artboard.
+My design reflects my personality because it’s cute and playful, just like the stuffed animal that has always brought me comfort!
