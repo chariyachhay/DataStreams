@@ -3,7 +3,7 @@ I want to reflect innovation and technology.
 These colors evoke a sense of sophistication and being modern.
 I selected Futura for both the title and call-to-action text at the bottom and selected Roboto for the middle two sections of text for consistency to balance the layout.
 I italicized the catchphrase to emphasize its importance and ensure it stands out.
-For layout, I positioned the title at the top to grab attention first there, followed by the catchphrase underneath to reinforce the message.
+For layout, I positioned the title at the top to grab attention first there, followed by the catchphrase text underneath to reinforce the message.
 The fictional product’s supporting text is centrally located just above the image of the person using the holographic fitness tracker/trainer.
 I intentionally left white space between the text bodies to enhance readability and prevent cluttering the viewer’s readability.
 The background is a holographic image I converted to be transparent to subtly represent them making progress which aligns with the overall theme of maximizing workouts through futuristic improvements.
