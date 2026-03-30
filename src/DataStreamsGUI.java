@@ -30,6 +30,10 @@ public class DataStreamsGUI extends JFrame {
         loadButton = new JButton("Load File");
         searchButton = new JButton("Search File");
         quitButton = new JButton("Quit");
+
+        // Disable search until file is loaded
+        searchButton.setEnabled(false);
+
         topPanel.add(loadButton);
         topPanel.add(searchButton);
         topPanel.add(quitButton);
@@ -70,15 +74,23 @@ public class DataStreamsGUI extends JFrame {
     private void loadFile() {
         JFileChooser chooser = new JFileChooser();
         int result = chooser.showOpenDialog(this);
+
         if (result == JFileChooser.APPROVE_OPTION) {
             filePath = chooser.getSelectedFile().toPath();
+
             originalText.setText("");
             filteredText.setText("");
+
             try (Stream<String> lines = Files.lines(filePath)) {
                 List<String> allLines = lines.collect(Collectors.toList());
+
                 for (String line : allLines) {
                     originalText.append(line + "\n");
                 }
+
+                // Enable search button after loading file
+                searchButton.setEnabled(true);
+
             } catch (IOException ex) {
                 JOptionPane.showMessageDialog(this, "Error reading file");
             }
@@ -90,20 +102,25 @@ public class DataStreamsGUI extends JFrame {
             JOptionPane.showMessageDialog(this, "Load a file first!");
             return;
         }
-        String search = searchField.getText();
+
+        String search = searchField.getText().trim();
+
         if (search.equals("")) {
             JOptionPane.showMessageDialog(this, "Enter a search string!");
             return;
         }
 
         filteredText.setText("");
+
         try (Stream<String> lines = Files.lines(filePath)) {
             List<String> filtered = lines
-                    .filter(line -> line.contains(search))
+                    .filter(line -> line.toLowerCase().contains(search.toLowerCase()))
                     .collect(Collectors.toList());
+
             for (String line : filtered) {
                 filteredText.append(line + "\n");
             }
+
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error reading file");
         }
