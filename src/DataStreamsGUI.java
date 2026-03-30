@@ -31,7 +31,7 @@ public class DataStreamsGUI extends JFrame {
         searchButton = new JButton("Search File");
         quitButton = new JButton("Quit");
 
-        // Disable search until file is loaded
+        // disable search until file is loaded
         searchButton.setEnabled(false);
 
         topPanel.add(loadButton);
@@ -88,7 +88,7 @@ public class DataStreamsGUI extends JFrame {
                     originalText.append(line + "\n");
                 }
 
-                // Enable search button after loading file
+                // enable search after loading file
                 searchButton.setEnabled(true);
 
             } catch (IOException ex) {
@@ -103,7 +103,7 @@ public class DataStreamsGUI extends JFrame {
             return;
         }
 
-        String search = searchField.getText().trim();
+        String search = searchField.getText();
 
         if (search.equals("")) {
             JOptionPane.showMessageDialog(this, "Enter a search string!");
@@ -111,16 +111,14 @@ public class DataStreamsGUI extends JFrame {
         }
 
         filteredText.setText("");
-
         try (Stream<String> lines = Files.lines(filePath)) {
             List<String> filtered = lines
-                    .filter(line -> line.toLowerCase().contains(search.toLowerCase()))
+                    .filter(line -> line.contains(search))
                     .collect(Collectors.toList());
 
             for (String line : filtered) {
                 filteredText.append(line + "\n");
             }
-
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error reading file");
         }
